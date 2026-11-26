@@ -1,14 +1,12 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 
-<title>SIVE-UTI | Sistema Institucional de Validación Electrónica</title>
+<title>SIVE-UTI | Validación Institucional</title>
 
 <style>
 
@@ -17,16 +15,10 @@
     --turquesa: #087F8C;
     --dorado: #C5A059;
     --gris: #F1F5F9;
-    --blanco: #FFFFFF;
-    --texto: #334155;
 }
 
 * {
     box-sizing: border-box;
-}
-
-[hidden] {
-    display: none !important;
 }
 
 body {
@@ -37,164 +29,135 @@ body {
 }
 
 .contenedor {
-    width: 95%;
-    max-width: 900px;
-    margin: 20px auto;
+    max-width: 950px;
+    margin: 25px auto;
+    padding: 15px;
 }
 
 .encabezado {
     background: var(--azul);
     color: white;
-    border-radius: 12px;
+    padding: 24px;
+    border-radius: 14px;
     border-bottom: 5px solid var(--dorado);
-    padding: 15px;
-}
-
-.identidad {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 25px;
+    text-align: center;
 }
 
 .logo {
-    width: 108px;
-    height: 108px;
+    width: 115px;
     background: white;
-    padding: 6px;
-    border-radius: 9px;
-    object-fit: contain;
+    padding: 8px;
+    border-radius: 10px;
 }
 
-.identidad-texto {
+.identidad {
     flex: 1;
-    text-align: center;
 }
 
 .universidad {
     font-size: 21px;
-    font-weight: 800;
+    font-weight: bold;
 }
 
 .lema {
-    font-size: 13px;
     font-style: italic;
-    color: #B8E7E8;
-    margin: 5px 0;
+    font-size: 13px;
+    margin-top: 6px;
 }
 
 .sistema {
     font-size: 36px;
-    font-weight: 800;
+    font-weight: 900;
     letter-spacing: 3px;
+    margin-top: 12px;
 }
 
 .subtitulo {
-    font-size: 11px;
-    letter-spacing: 0.5px;
+    font-size: 12px;
+    letter-spacing: 1px;
 }
 
-.tarjeta {
+.panel {
     background: white;
-    border: 1px solid #DCE4EA;
-    border-radius: 10px;
-    padding: 20px;
-    margin-top: 12px;
-    box-shadow: 0 5px 20px #003B500A;
+    border-radius: 14px;
+    padding: 25px;
+    margin-top: 15px;
+    border: 1px solid #D4DEE8;
+    box-shadow: 0 5px 20px #003B500C;
 }
 
-.titulo {
-    font-size: 23px;
-    font-weight: bold;
+h2 {
     text-align: center;
+    margin: 5px 0 12px;
 }
 
-.descripcion {
-    font-size: 14px;
-    text-align: center;
-    color: #64748B;
-    line-height: 1.7;
-    margin-bottom: 24px;
-}
-
-.linea-dorada {
-    width: 65px;
+.linea {
+    width: 75px;
     height: 3px;
     background: var(--dorado);
     margin: 12px auto;
+}
+
+.descripcion {
+    text-align: center;
+    font-size: 14px;
+    color: #64748B;
+    line-height: 1.6;
+    margin-bottom: 25px;
 }
 
 label {
     display: block;
     font-size: 12px;
     font-weight: bold;
-    letter-spacing: 0.7px;
-    margin-bottom: 7px;
+    letter-spacing: 1px;
+    margin: 18px 0 7px;
 }
 
 input {
     width: 100%;
-    padding: 14px;
+    padding: 13px;
     border: 1px solid #CBD5E1;
-    border-radius: 7px;
     background: #F8FAFC;
+    border-radius: 8px;
     font-size: 16px;
-    color: var(--azul);
-    margin-bottom: 18px;
-}
-
-input:focus {
-    outline: 2px solid var(--turquesa);
 }
 
 button {
     width: 100%;
-    border: 0;
+    border: none;
     background: var(--turquesa);
     color: white;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 8px;
     font-size: 15px;
     font-weight: bold;
-    padding: 14px;
-    border-radius: 7px;
     cursor: pointer;
 }
 
 button:hover {
-    background: var(--azul);
+    background: #056570;
 }
 
 button:disabled {
-    opacity: 0.6;
+    opacity: .6;
     cursor: wait;
 }
 
-.mensaje {
-    background: #FEF3C7;
-    color: #854D0E;
-    border: 1px solid #D6B66F;
-    border-radius: 7px;
-    padding: 15px;
-    margin-top: 15px;
-    text-align: center;
-    line-height: 1.6;
+.oculto {
+    display: none !important;
 }
 
-.fila-estatus {
-    display: grid;
-    grid-template-columns: 35% 1fr;
-    gap: 8px;
-    margin-top: 12px;
-}
-
-.estatus {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.estado {
+    padding: 16px;
+    border-radius: 9px;
     text-align: center;
-    font-size: 16px;
     font-weight: bold;
-    min-height: 70px;
-    border-radius: 8px;
-    padding: 10px;
+    margin-bottom: 12px;
 }
 
 .validado {
@@ -213,77 +176,68 @@ button:disabled {
 }
 
 .programa {
-    background: var(--turquesa);
+    padding: 20px;
     color: white;
-    border-radius: 8px;
+    border-radius: 9px;
     text-align: center;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.programa-etiqueta {
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1.5px;
-}
-
-.programa-nombre {
-    font-size: 21px;
-    font-weight: bold;
-    margin-top: 6px;
-}
-
-.fila-titular {
-    display: grid;
-    grid-template-columns: 70% 1fr;
-    gap: 8px;
     margin-bottom: 12px;
 }
 
-.recuadro-titular {
-    border: 1px solid var(--dorado);
-    background: #F8FAFC;
-    padding: 16px 10px;
-    border-radius: 8px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.etiqueta-turquesa {
-    color: var(--turquesa);
+.programa small {
+    display: block;
     font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.programa strong {
+    display: block;
+    font-size: 23px;
+    margin-top: 8px;
+}
+
+.datos-principales {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 10px;
+}
+
+.tarjeta {
+    background: #F8FAFC;
+    border: 1px solid var(--dorado);
+    border-radius: 9px;
+    padding: 18px;
+    text-align: center;
+}
+
+.etiqueta {
+    display: block;
+    font-size: 11px;
     font-weight: bold;
+    color: var(--turquesa);
     letter-spacing: 1px;
+    margin-bottom: 9px;
 }
 
-.nombre-titular {
-    font-size: 26px;
-    font-weight: 800;
-    margin-top: 10px;
-    overflow-wrap: anywhere;
+.nombre {
+    font-size: 25px;
+    font-weight: bold;
 }
 
-.folio-documento {
+.folio {
     font-size: 26px;
-    font-weight: 800;
-    margin-top: 10px;
-    overflow-wrap: anywhere;
+    font-weight: bold;
 }
 
 .titulo-seccion {
-    color: var(--turquesa);
-    font-size: 13px;
-    font-weight: bold;
     text-align: center;
+    font-size: 14px;
+    color: var(--turquesa);
     letter-spacing: 1px;
-    margin: 16px 0 10px;
+    font-weight: bold;
+    margin: 20px 0 10px;
 }
 
-.fila-academica {
+.informacion {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
@@ -291,653 +245,382 @@ button:disabled {
 
 .dato {
     background: var(--gris);
-    padding: 14px 7px;
-    border-radius: 7px;
+    padding: 16px 10px;
+    border-radius: 8px;
     text-align: center;
 }
 
-.etiqueta {
+.dato small {
+    display: block;
     font-size: 11px;
     color: #64748B;
     font-weight: bold;
-    letter-spacing: 0.6px;
+    margin-bottom: 7px;
 }
 
-.valor {
-    font-size: 16px;
-    font-weight: bold;
-    margin-top: 7px;
-    overflow-wrap: anywhere;
+.dato strong {
+    font-size: 15px;
 }
 
 .leyenda {
+    background: #F8FAFC;
     border: 1px solid #CBD5E1;
     border-top: 3px solid var(--dorado);
-    background: #F8FAFC;
-    border-radius: 8px;
-    padding: 15px;
-    margin-top: 13px;
+    border-radius: 9px;
+    padding: 20px;
+    margin-top: 15px;
     text-align: center;
-}
-
-.leyenda h3 {
-    font-size: 14px;
-    letter-spacing: 1px;
-    margin: 0 0 10px;
-}
-
-.leyenda p {
-    font-size: 14px;
-    color: var(--texto);
     line-height: 1.7;
-    margin: 0;
 }
 
 .seguridad {
     display: flex;
     align-items: center;
-    gap: 18px;
-    padding: 15px;
-    margin-top: 13px;
+    gap: 20px;
+    padding: 20px;
     background: var(--gris);
-    border: 1px solid #CBD5E1;
     border-top: 3px solid var(--dorado);
-    border-radius: 9px;
+    border-radius: 10px;
+    margin-top: 20px;
 }
 
 .sello {
-    width: 140px;
-    height: 140px;
+    width: 125px;
     background: white;
-    padding: 5px;
     border-radius: 8px;
-    object-fit: contain;
+    padding: 5px;
 }
 
-.seguridad-contenido {
+.seguridad-datos {
     flex: 1;
-    min-width: 0;
     text-align: center;
+    min-width: 0;
 }
 
-.seguridad h3 {
-    font-size: 13px;
-    margin: 0 0 14px;
-}
-
-.seguridad p {
-    font-size: 12px;
-    color: #64748B;
-    line-height: 1.6;
+.seguridad-datos h3 {
+    font-size: 15px;
 }
 
 .codigo {
-    font-family: Consolas, monospace;
-    font-size: 12px;
-    font-weight: bold;
-    overflow-wrap: anywhere;
-    margin: 8px 0 12px;
-}
-
-.cadena {
     background: white;
+    border: 1px solid #CBD5E1;
+    border-radius: 5px;
     padding: 10px;
-    border: 1px solid #E2E8F0;
-    border-radius: 6px;
     font-family: Consolas, monospace;
     font-size: 12px;
-    line-height: 1.5;
     overflow-wrap: anywhere;
-    margin-top: 7px;
+    margin: 7px 0 15px;
 }
 
-.fila-consulta {
+.pie-datos {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    border: 1px solid #CBD5E1;
+    gap: 10px;
     background: var(--gris);
     border-radius: 8px;
-    padding: 13px;
-    margin-top: 12px;
-}
-
-.columna {
+    padding: 17px;
+    margin-top: 15px;
     text-align: center;
-    padding: 7px;
-}
-
-.columna:first-child {
-    border-right: 1px solid var(--dorado);
 }
 
 .autoridad {
     text-align: center;
-    padding: 18px 10px 5px;
-    margin-top: 12px;
-}
-
-.autoridad-nombre {
-    font-size: 16px;
+    margin-top: 25px;
+    font-size: 14px;
     font-weight: bold;
-    margin-top: 7px;
 }
 
-.nota {
-    font-size: 11px;
-    color: #64748B;
-    line-height: 1.7;
-}
-
-.botones {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 15px;
-}
-
-.secundario {
-    background: #E2E8F0;
-    color: var(--azul);
-}
-
-.secundario:hover {
-    background: #CBD5E1;
-}
-
-.pie {
+.aviso {
     text-align: center;
-    color: #64748B;
     font-size: 11px;
-    padding: 16px 5px;
-    letter-spacing: 0.5px;
+    color: #64748B;
+    line-height: 1.6;
+    margin-top: 20px;
 }
 
-@media (max-width: 600px) {
+.error {
+    background: #FEE2E2;
+    color: #991B1B;
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.footer {
+    text-align: center;
+    font-size: 11px;
+    color: #64748B;
+    margin: 18px 0;
+}
+
+@media(max-width: 600px) {
 
     .contenedor {
-        width: 96%;
-        margin: 10px auto;
+        margin: 5px auto;
+        padding: 8px;
     }
 
     .encabezado {
-        padding: 10px;
-    }
-
-    .identidad {
+        flex-direction: column;
         gap: 10px;
+        padding: 18px;
     }
 
     .logo {
-        width: 72px;
-        height: 72px;
+        width: 90px;
     }
 
     .universidad {
-        font-size: 13px;
-    }
-
-    .lema {
-        font-size: 10px;
+        font-size: 17px;
     }
 
     .sistema {
-        font-size: 25px;
+        font-size: 30px;
     }
 
-    .subtitulo {
-        font-size: 9px;
+    .panel {
+        padding: 15px;
     }
 
-    .tarjeta {
-        padding: 13px;
+    .datos-principales,
+    .informacion {
+        grid-template-columns: 1fr;
     }
 
-    .titulo {
+    .seguridad {
+        flex-direction: column;
+    }
+
+    .nombre {
+        font-size: 21px;
+    }
+
+    .programa strong {
         font-size: 19px;
-    }
-
-    .fila-estatus {
-        grid-template-columns: 38% 1fr;
-        gap: 5px;
-    }
-
-    .estatus {
-        font-size: 11px;
-    }
-
-    .programa-etiqueta {
-        font-size: 9px;
-    }
-
-    .programa-nombre {
-        font-size: 14px;
-    }
-
-    .fila-titular {
-        grid-template-columns: 67% 1fr;
-        gap: 5px;
-    }
-
-    .nombre-titular,
-    .folio-documento {
-        font-size: 18px;
-    }
-
-    .etiqueta-turquesa {
-        font-size: 9px;
-    }
-
-    .etiqueta {
-        font-size: 9px;
-    }
-
-    .valor {
-        font-size: 12px;
-    }
-
-    .fila-academica {
-        gap: 5px;
-    }
-
-    .seguridad {
-        gap: 9px;
-        padding: 10px;
-    }
-
-    .sello {
-        width: 90px;
-        height: 90px;
-    }
-
-    .seguridad h3 {
-        font-size: 11px;
-    }
-
-    .codigo,
-    .cadena {
-        font-size: 10px;
-    }
-
-    .leyenda p {
-        font-size: 12px;
-    }
-
-    .autoridad-nombre {
-        font-size: 13px;
-    }
-
-}
-
-@media print {
-
-    body {
-        background: white;
-    }
-
-    .contenedor {
-        width: 100%;
-        margin: 0;
-    }
-
-    .botones,
-    #panelConsulta {
-        display: none !important;
-    }
-
-    .tarjeta {
-        box-shadow: none;
-    }
-
-    .encabezado,
-    .estatus,
-    .programa,
-    .dato,
-    .seguridad {
-        print-color-adjust: exact;
-        -webkit-print-color-adjust: exact;
     }
 
 }
 
 </style>
-
 </head>
 
 <body>
 
-<main class="contenedor">
-
-<!-- ENCABEZADO INSTITUCIONAL -->
+<div class="contenedor">
 
 <header class="encabezado">
 
+    <img
+        class="logo"
+        src="Imagen2.jpg"
+        alt="Logotipo UTI"
+    >
+
     <div class="identidad">
 
-        <img
-            class="logo"
-            src="Imagen2.jpg"
-            alt="Logotipo oficial UTI">
-
-        <div class="identidad-texto">
-
-            <div class="universidad">
-                UNIVERSIDAD TECNOLÓGICA INTERNACIONAL
-            </div>
-
-            <div class="lema">
-                Hacia un saber sin fronteras
-            </div>
-
-            <div class="sistema">
-                SIVE-UTI
-            </div>
-
-            <div class="subtitulo">
-                SISTEMA INSTITUCIONAL DE VALIDACIÓN ELECTRÓNICA
-            </div>
-
+        <div class="universidad">
+            UNIVERSIDAD TECNOLÓGICA INTERNACIONAL
         </div>
 
-    </div>
-
-    <div class="fila-estatus"
-         id="encabezadoDocumento"
-         hidden>
-
-        <div class="estatus pendiente"
-             id="estatusDocumento">
+        <div class="lema">
+            Hacia un saber sin fronteras
         </div>
 
-        <div class="programa"
-             id="programaColor">
+        <div class="sistema">
+            SIVE-UTI
+        </div>
 
-            <div class="programa-etiqueta"
-                 id="programaEtiqueta">
-            </div>
-
-            <div class="programa-nombre"
-                 id="programaNombre">
-            </div>
-
+        <div class="subtitulo">
+            SISTEMA INSTITUCIONAL DE VALIDACIÓN ELECTRÓNICA
         </div>
 
     </div>
 
 </header>
 
+<section class="panel">
 
-<!-- PANTALLA PRINCIPAL DE CONSULTA -->
+    <div id="consulta">
 
-<section class="tarjeta" id="panelConsulta">
+        <h2>VALIDACIÓN DE DOCUMENTOS</h2>
 
-    <div class="titulo">
-        VALIDACIÓN DE DOCUMENTOS
-    </div>
+        <div class="linea"></div>
 
-    <div class="linea-dorada"></div>
-
-    <p class="descripcion">
-
-        Sistema institucional para la consulta y el cotejo
-        de documentos académicos emitidos por la
-        Universidad Tecnológica Internacional.
-
-    </p>
-
-    <form id="formulario">
-
-        <label for="folioConsulta">
-            FOLIO INSTITUCIONAL
-        </label>
-
-        <input
-            type="text"
-            id="folioConsulta"
-            placeholder="Ejemplo: GT-0101"
-            maxlength="80"
-            autocomplete="off"
-            required>
-
-        <label for="codigoConsulta">
-            IDENTIFICADOR ÚNICO DE SEGURIDAD
-        </label>
-
-        <input
-            type="text"
-            id="codigoConsulta"
-            placeholder="Ingrese el identificador del documento"
-            maxlength="150"
-            autocomplete="off"
-            required>
-
-        <button type="submit" id="btnConsultar">
-            CONSULTAR DOCUMENTO
-        </button>
-
-    </form>
-
-    <div
-        class="mensaje"
-        id="mensajeConsulta"
-        role="status"
-        hidden>
-    </div>
-
-    <div class="seguridad">
-
-        <img
-            class="sello"
-            src="Emblema%20de%20Validaci%C3%B3n%20Institucional.png"
-            alt="Emblema institucional UTI">
-
-        <div class="seguridad-contenido">
-
-            <h3>
-                SEGURIDAD Y TRAZABILIDAD DOCUMENTAL
-            </h3>
-
-            <p>
-
-                Sistema de identificación y cotejo de
-                registros académicos institucionales.
-
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- FICHA INDIVIDUAL DEL DOCUMENTO -->
-
-<section class="tarjeta"
-         id="panelDocumento"
-         hidden>
-
-    <div class="fila-titular">
-
-        <div class="recuadro-titular">
-
-            <div class="etiqueta-turquesa">
-                DATOS DEL TITULAR
-            </div>
-
-            <div class="nombre-titular"
-                 id="nombreTitular">
-            </div>
-
-        </div>
-
-        <div class="recuadro-titular">
-
-            <div class="etiqueta-turquesa">
-                FOLIO INSTITUCIONAL
-            </div>
-
-            <div class="folio-documento"
-                 id="folioDocumento">
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- INFORMACIÓN ACADÉMICA -->
-
-    <div class="titulo-seccion">
-        INFORMACIÓN ACADÉMICA
-    </div>
-
-    <div class="fila-academica">
-
-        <div class="dato">
-
-            <div class="etiqueta">
-                TIPO DE DOCUMENTO
-            </div>
-
-            <div class="valor"
-                 id="tipoDocumento">
-            </div>
-
-        </div>
-
-        <div class="dato">
-
-            <div class="etiqueta">
-                FECHA DE EMISIÓN
-            </div>
-
-            <div class="valor"
-                 id="fechaEmision">
-            </div>
-
-        </div>
-
-        <div class="dato">
-
-            <div class="etiqueta">
-                CLASIFICACIÓN
-            </div>
-
-            <div class="valor"
-                 id="clasificacion"
-                 style="color:#087F8C">
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- LEYENDA DE VALIDACIÓN -->
-
-    <div class="leyenda">
-
-        <h3 id="tituloLeyenda">
-            VALIDACIÓN INSTITUCIONAL
-        </h3>
-
-        <p id="leyendaValidacion">
+        <p class="descripcion">
+            Sistema institucional para la consulta y el cotejo
+            de documentos académicos emitidos por la
+            Universidad Tecnológica Internacional.
         </p>
 
+        <form id="formulario">
+
+            <label for="folio">
+                FOLIO INSTITUCIONAL
+            </label>
+
+            <input
+                id="folio"
+                placeholder="Ejemplo: GT-0101"
+                required
+                maxlength="15"
+                autocomplete="off"
+            >
+
+            <label for="codigo">
+                IDENTIFICADOR ÚNICO DE SEGURIDAD
+            </label>
+
+            <input
+                id="codigo"
+                placeholder="Ingrese el identificador del documento"
+                required
+                maxlength="36"
+                autocomplete="off"
+            >
+
+            <button id="btnConsultar" type="submit">
+                CONSULTAR DOCUMENTO
+            </button>
+
+        </form>
+
+        <div id="error" class="error oculto" role="alert"></div>
+
     </div>
 
+    <div id="resultado" class="oculto">
 
-    <!-- SEGURIDAD DOCUMENTAL -->
+        <div id="estado" class="estado"></div>
+
+        <div id="programa" class="programa">
+
+            <small>DIPLOMADO EN</small>
+
+            <strong id="nombrePrograma"></strong>
+
+        </div>
+
+        <div class="datos-principales">
+
+            <div class="tarjeta">
+
+                <span class="etiqueta">
+                    DATOS DEL TITULAR
+                </span>
+
+                <div id="nombreAlumno" class="nombre"></div>
+
+            </div>
+
+            <div class="tarjeta">
+
+                <span class="etiqueta">
+                    FOLIO INSTITUCIONAL
+                </span>
+
+                <div id="folioResultado" class="folio"></div>
+
+            </div>
+
+        </div>
+
+        <div class="titulo-seccion">
+            INFORMACIÓN ACADÉMICA
+        </div>
+
+        <div class="informacion">
+
+            <div class="dato">
+
+                <small>TIPO DE DOCUMENTO</small>
+
+                <strong id="tipoDocumento"></strong>
+
+            </div>
+
+            <div class="dato">
+
+                <small>FECHA DE EMISIÓN</small>
+
+                <strong id="fechaEmision"></strong>
+
+            </div>
+
+            <div class="dato">
+
+                <small>CLASIFICACIÓN</small>
+
+                <strong id="clasificacion"></strong>
+
+            </div>
+
+        </div>
+
+        <div class="leyenda">
+
+            <strong>VALIDACIÓN INSTITUCIONAL</strong>
+
+            <div id="leyendaResultado"></div>
+
+        </div>
+
+    </div>
 
     <div class="seguridad">
 
         <img
             class="sello"
-            id="selloValidacion"
             src="Emblema%20de%20Validaci%C3%B3n%20Institucional.png"
-            alt="Sello de validación institucional UTI"
-            hidden>
+            alt="Emblema de validación institucional"
+        >
 
-        <div class="seguridad-contenido">
+        <div class="seguridad-datos">
 
             <h3>
                 SEGURIDAD Y TRAZABILIDAD DOCUMENTAL
             </h3>
 
-            <div class="etiqueta">
-                IDENTIFICADOR ÚNICO DE REGISTRO
-            </div>
+            <p id="textoSeguridad">
+                Sistema de identificación y cotejo
+                de registros académicos institucionales.
+            </p>
 
-            <div class="codigo"
-                 id="idSeguridad">
-            </div>
+            <div id="datosSeguridad" class="oculto">
 
-            <div class="etiqueta">
-                CADENA DE SEGURIDAD INSTITUCIONAL
-            </div>
+                <span class="etiqueta">
+                    IDENTIFICADOR ÚNICO DE REGISTRO
+                </span>
 
-            <div class="cadena"
-                 id="cadenaSeguridad">
+                <div id="idSeguridad" class="codigo"></div>
+
+                <span class="etiqueta">
+                    CADENA DE SEGURIDAD INSTITUCIONAL
+                </span>
+
+                <div id="cadenaSeguridad" class="codigo"></div>
+
             </div>
 
         </div>
 
     </div>
 
+    <div class="pie-datos">
 
-    <!-- BOTONES DE CONSULTA -->
+        <div class="dato">
 
-    <div class="botones">
+            <small>FECHA DE CONSULTA</small>
 
-        <button
-            type="button"
-            class="secundario"
-            id="btnNuevaConsulta">
-
-            NUEVA CONSULTA
-
-        </button>
-
-        <button
-            type="button"
-            id="btnImprimir">
-
-            IMPRIMIR CONSULTA
-
-        </button>
-
-    </div>
-
-</section>
-
-
-<!-- PIE DE PÁGINA INSTITUCIONAL -->
-
-<section class="tarjeta">
-
-    <div class="fila-consulta">
-
-        <div class="columna">
-
-            <div class="etiqueta">
-                FECHA DE CONSULTA
-            </div>
-
-            <div class="valor"
-                 id="fechaConsulta">
-            </div>
+            <strong id="fechaConsulta"></strong>
 
         </div>
 
-        <div class="columna">
+        <div class="dato">
 
-            <div class="etiqueta">
-                UNIDAD RESPONSABLE
-            </div>
+            <small>UNIDAD RESPONSABLE</small>
 
-            <div class="valor">
-                Servicios Académicos
-            </div>
+            <strong>Servicios Académicos</strong>
 
         </div>
 
@@ -945,70 +628,41 @@ button:disabled {
 
     <div class="autoridad">
 
-        <div class="etiqueta">
-            AUTORIDAD EMISORA
-        </div>
+        <span class="etiqueta">AUTORIDAD EMISORA</span>
 
-        <div class="autoridad-nombre">
-            UNIVERSIDAD TECNOLÓGICA INTERNACIONAL
-        </div>
-
-        <div class="linea-dorada"></div>
-
-        <p class="nota">
-
-            La información presentada en las consultas
-            corresponde a los registros institucionales
-            de la Universidad Tecnológica Internacional.
-
-        </p>
-
-        <p class="nota">
-
-            Los identificadores y cadenas de seguridad
-            son mecanismos de cotejo institucional y
-            no constituyen una firma electrónica
-            criptográfica.
-
-        </p>
+        UNIVERSIDAD TECNOLÓGICA INTERNACIONAL
 
     </div>
 
+    <div class="linea"></div>
+
+    <div class="aviso">
+
+        Los identificadores de seguridad son mecanismos
+        de cotejo institucional y no constituyen una
+        firma electrónica criptográfica.
+
+    </div>
+
+    <button id="nuevaConsulta" class="oculto" type="button">
+        REALIZAR NUEVA CONSULTA
+    </button>
+
 </section>
 
-<footer class="pie">
-
+<footer class="footer">
     SIVE-UTI · SERVICIOS ACADÉMICOS ·
     <span id="anio"></span>
-
 </footer>
 
-</main>
-
+</div>
 
 <script>
 
-"use strict";
+const API_URL =
+    "https://sive-uti-api.jbautista-cordading.workers.dev/";
 
-
-/* =========================================
-   CONEXIÓN CON EL SERVICIO INSTITUCIONAL
-   ========================================= */
-
-// Aquí se configurará la dirección pública
-// del servicio seguro de consulta.
-//
-// No colocar contraseñas, credenciales,
-// tokens privados ni claves de Microsoft.
-
-const API_URL = "";
-
-
-/* =========================================
-   CATÁLOGO DE DIPLOMADOS
-   ========================================= */
-
-const programas = {
+const PROGRAMAS = {
 
     GT: {
         nombre: "GESTIÓN DEL TALENTO HUMANO",
@@ -1032,436 +686,136 @@ const programas = {
 
 };
 
+const el = id => document.getElementById(id);
 
-/* =========================================
-   FUNCIONES GENERALES
-   ========================================= */
+const mostrar = id => el(id).classList.remove("oculto");
 
-function elemento(id) {
+const ocultar = id => el(id).classList.add("oculto");
 
-    return document.getElementById(id);
+const escribir = (id, valor) => {
+    el(id).textContent = valor ?? "";
+};
 
-}
-
-
-function escribir(id, valor) {
-
-    elemento(id).textContent =
-        valor === null ||
-        valor === undefined ||
-        valor === ""
-        ? "NO DISPONIBLE"
-        : String(valor);
-
-}
-
-
-function fechaActual() {
-
-    return new Date().toLocaleDateString("es-MX", {
-
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric"
-
+el("fechaConsulta").textContent =
+    new Date().toLocaleDateString("es-MX", {
+        timeZone: "America/Mexico_City"
     });
 
-}
+el("anio").textContent =
+    new Date().getFullYear();
 
+function formatoFecha(fecha) {
 
-function formatearFecha(valor) {
+    if (!fecha) return "NO ESPECIFICADA";
 
-    if (!valor) {
+    const valor = String(fecha).slice(0, 10);
 
-        return "NO DISPONIBLE";
+    if (/^\d{4}-\d{2}-\d{2}$/.test(valor)) {
 
-    }
+        const [a, m, d] = valor.split("-");
 
-    const texto = String(valor);
-
-    const partes = texto.match(
-        /^(\d{4})-(\d{2})-(\d{2})/
-    );
-
-    if (partes) {
-
-        return partes[3] + "/" +
-               partes[2] + "/" +
-               partes[1];
+        return `${d}/${m}/${a}`;
 
     }
 
-    return texto;
+    return valor;
 
 }
 
+function mostrarError(mensaje) {
 
-function normalizar(valor) {
-
-    return String(valor || "")
-        .trim()
-        .toUpperCase();
+    escribir("error", mensaje);
+    mostrar("error");
 
 }
 
+function mostrarRegistro(registro) {
 
-function mostrarMensaje(texto) {
+    const estatus =
+        String(registro.estatus || "").trim().toUpperCase();
 
-    elemento("mensajeConsulta").textContent =
-        texto;
+    const prefijo =
+        String(registro.folio).substring(0, 2).toUpperCase();
 
-    elemento("mensajeConsulta").hidden =
-        false;
-
-}
-
-
-function limpiarResultado() {
-
-    elemento("panelDocumento").hidden =
-        true;
-
-    elemento("encabezadoDocumento").hidden =
-        true;
-
-    elemento("selloValidacion").hidden =
-        true;
-
-    elemento("panelConsulta").hidden =
-        false;
-
-}
-
-
-/* =========================================
-   FECHA AUTOMÁTICA
-   ========================================= */
-
-escribir("fechaConsulta", fechaActual());
-
-escribir("anio", new Date().getFullYear());
-
-
-/* =========================================
-   NORMALIZACIÓN DE CAMPOS DE MICROSOFT LISTS
-   ========================================= */
-
-function prepararRegistro(registro) {
-
-    const folio = normalizar(
-        registro.folio ||
-        registro.Title
-    );
-
-    const prefijo = folio.substring(0, 2);
-
-    const programa = programas[prefijo];
-
-    const estatusOriginal =
-        registro.estatus ||
-        registro.ESTATUS;
-
-    const estatus = typeof estatusOriginal === "object"
-        ? estatusOriginal?.Value
-        : estatusOriginal;
-
-    return {
-
-        folio: folio,
-
-        nombre:
-            registro.nombre ||
-            registro.NOMBREDELALUMNO ||
-            "",
-
-        programa:
-            registro.programa ||
-            (programa ? programa.nombre : ""),
-
-        tipoDocumento:
-            registro.tipoDocumento ||
-            (programa ? "CONSTANCIA" : ""),
-
-        fechaEmision:
-            registro.fechaEmision ||
-            registro.FECHADEEMISI_x00d3_N ||
-            "",
-
-        clasificacion:
-            registro.clasificacion ||
-            (programa ? "EDUCACIÓN CONTINUA" : ""),
-
-        estatus:
-            normalizar(estatus),
-
-        leyenda:
-            registro.leyenda ||
-            registro.LEYENDADEVALIDACI_x00d3_N ||
-            "",
-
-        idSeguridad:
-            registro.idSeguridad ||
-            registro.ID_SEGURIDAD ||
-            "",
-
-        cadenaSeguridad:
-            registro.cadenaSeguridad ||
-            registro.CADENA_SEGURIDAD ||
-            ""
-
+    const programa = PROGRAMAS[prefijo] || {
+        nombre: "PROGRAMA NO IDENTIFICADO",
+        color: "#003B50"
     };
 
-}
+    const estado = el("estado");
 
-
-/* =========================================
-   MOSTRAR DOCUMENTO INSTITUCIONAL
-   ========================================= */
-
-function mostrarDocumento(documento) {
-
-    const folio = documento.folio;
-
-    const prefijo = folio.substring(0, 2);
-
-    const programa = programas[prefijo];
-
-    const estatus = documento.estatus;
-
-
-    /* Programa y color institucional */
-
-    escribir(
-
-        "programaEtiqueta",
-
-        programa
-            ? "DIPLOMADO EN"
-            : "PROGRAMA ACADÉMICO"
-
-    );
-
-    escribir(
-        "programaNombre",
-        documento.programa
-    );
-
-    elemento("programaColor").style.backgroundColor =
-
-        programa
-            ? programa.color
-            : "#003B50";
-
-
-    /* Datos del titular */
-
-    escribir(
-        "nombreTitular",
-        documento.nombre
-    );
-
-    escribir(
-        "folioDocumento",
-        documento.folio
-    );
-
-
-    /* Información académica */
-
-    escribir(
-        "tipoDocumento",
-        documento.tipoDocumento
-    );
-
-    escribir(
-        "fechaEmision",
-        formatearFecha(documento.fechaEmision)
-    );
-
-    escribir(
-        "clasificacion",
-        documento.clasificacion
-    );
-
-
-    /* Seguridad */
-
-    escribir(
-        "idSeguridad",
-        documento.idSeguridad
-    );
-
-    escribir(
-        "cadenaSeguridad",
-        documento.cadenaSeguridad
-    );
-
-    escribir(
-        "fechaConsulta",
-        fechaActual()
-    );
-
-
-    /* Estatus documental */
-
-    const bloqueEstatus =
-        elemento("estatusDocumento");
-
-    bloqueEstatus.className =
-        "estatus pendiente";
-
-    elemento("selloValidacion").hidden =
-        true;
-
+    estado.className = "estado";
 
     if (estatus === "VALIDADO") {
 
-        bloqueEstatus.className =
-            "estatus validado";
+        estado.classList.add("validado");
 
-        bloqueEstatus.textContent =
-            "✓ DOCUMENTO VALIDADO";
+        estado.textContent = "✓ DOCUMENTO VALIDADO";
 
-        escribir(
-            "tituloLeyenda",
-            "VALIDACIÓN INSTITUCIONAL"
-        );
+    } else if (
+        estatus === "REVOCADO" ||
+        estatus === "CANCELADO"
+    ) {
 
-        escribir(
-            "leyendaValidacion",
-            documento.leyenda
-        );
+        estado.classList.add("revocado");
 
-        elemento("selloValidacion").hidden =
-            !(documento.idSeguridad &&
-              documento.cadenaSeguridad);
-
-    } else if (estatus === "REVOCADO") {
-
-        bloqueEstatus.className =
-            "estatus revocado";
-
-        bloqueEstatus.textContent =
-            "DOCUMENTO REVOCADO";
-
-        escribir(
-            "tituloLeyenda",
-            "AVISO INSTITUCIONAL"
-        );
-
-        escribir(
-            "leyendaValidacion",
-            "El registro se encuentra revocado y no cuenta con validación vigente."
-        );
-
-    } else if (estatus === "CANCELADO") {
-
-        bloqueEstatus.className =
-            "estatus revocado";
-
-        bloqueEstatus.textContent =
-            "DOCUMENTO CANCELADO";
-
-        escribir(
-            "tituloLeyenda",
-            "AVISO INSTITUCIONAL"
-        );
-
-        escribir(
-            "leyendaValidacion",
-            "El registro se encuentra cancelado y no cuenta con validación vigente."
-        );
+        estado.textContent = "✕ DOCUMENTO " + estatus;
 
     } else {
 
-        bloqueEstatus.textContent =
-            estatus || "VALIDACIÓN PENDIENTE";
+        estado.classList.add("pendiente");
 
-        escribir(
-            "tituloLeyenda",
-            "ESTATUS INSTITUCIONAL"
-        );
-
-        escribir(
-            "leyendaValidacion",
-            "El documento no cuenta con una validación confirmada."
-        );
+        estado.textContent =
+            estatus || "ESTATUS NO CONFIRMADO";
 
     }
 
+    el("programa").style.background = programa.color;
 
-    elemento("panelConsulta").hidden =
-        true;
+    escribir("nombrePrograma", programa.nombre);
+    escribir("nombreAlumno", registro.nombre);
+    escribir("folioResultado", registro.folio);
+    escribir("tipoDocumento", registro.tipoDocumento);
+    escribir("fechaEmision", formatoFecha(registro.fechaEmision));
+    escribir("clasificacion", registro.clasificacion);
+    escribir("leyendaResultado", registro.leyenda);
+    escribir("idSeguridad", registro.idSeguridad);
+    escribir("cadenaSeguridad", registro.cadenaSeguridad);
 
-    elemento("encabezadoDocumento").hidden =
-        false;
+    ocultar("consulta");
+    ocultar("textoSeguridad");
 
-    elemento("panelDocumento").hidden =
-        false;
+    mostrar("resultado");
+    mostrar("datosSeguridad");
+    mostrar("nuevaConsulta");
 
 }
 
+async function consultarDocumento(folio, codigo) {
 
-/* =========================================
-   CONSULTA CON EL SERVICIO INSTITUCIONAL
-   ========================================= */
+    folio = folio.trim().toUpperCase();
+    codigo = codigo.trim().toUpperCase();
 
-async function consultarDocumento() {
+    ocultar("error");
 
-    limpiarResultado();
+    if (!/^[A-Z]{2}-[0-9]{4,8}$/.test(folio)) {
 
-    elemento("mensajeConsulta").hidden =
-        true;
-
-    const folio = normalizar(
-
-        elemento("folioConsulta").value
-
-    );
-
-    const codigo = normalizar(
-
-        elemento("codigoConsulta").value
-
-    );
-
-
-    if (!folio || !codigo) {
-
-        mostrarMensaje(
-
-            "Ingrese el folio institucional y el identificador de seguridad."
-
-        );
-
+        mostrarError("Ingrese un folio institucional válido.");
         return;
 
     }
 
+    if (!/^[A-F0-9]{8}-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{12}$/.test(codigo)) {
 
-    if (!API_URL) {
-
-        mostrarMensaje(
-
-            "El portal institucional está en configuración. " +
-            "La conexión con Microsoft Lists todavía no se encuentra habilitada. " +
-            "No se ha validado ningún documento."
-
-        );
-
+        mostrarError("Ingrese un identificador de seguridad válido.");
         return;
 
     }
 
-
-    const boton =
-        elemento("btnConsultar");
+    const boton = el("btnConsultar");
 
     boton.disabled = true;
-
-    boton.textContent =
-        "CONSULTANDO REGISTRO...";
-
+    boton.textContent = "CONSULTANDO REGISTRO INSTITUCIONAL...";
 
     try {
 
@@ -1470,241 +824,121 @@ async function consultarDocumento() {
             method: "POST",
 
             headers: {
-
                 "Content-Type": "application/json"
-
             },
 
-            credentials: "omit",
+            body: JSON.stringify({
+                folio,
+                codigo
+            }),
 
             cache: "no-store",
 
-            body: JSON.stringify({
-
-                folio: folio,
-
-                codigo: codigo
-
-            })
+            credentials: "omit"
 
         });
 
-
         if (respuesta.status === 404) {
 
-            mostrarMensaje(
-
-                "No se encontró un registro que coincida con los datos proporcionados."
-
+            mostrarError(
+                "No se encontró un documento que coincida con los datos proporcionados."
             );
 
             return;
 
         }
-
 
         if (!respuesta.ok) {
 
-            throw new Error(
-                "Servicio no disponible"
-            );
-
-        }
-
-
-        const registro =
-            await respuesta.json();
-
-
-        if (!registro ||
-            typeof registro !== "object" ||
-            Array.isArray(registro)) {
-
-            throw new Error(
-                "Respuesta incorrecta"
-            );
-
-        }
-
-
-        const documento =
-            prepararRegistro(registro);
-
-
-        if (
-
-            documento.folio !== folio ||
-
-            normalizar(documento.idSeguridad) !== codigo
-
-        ) {
-
-            mostrarMensaje(
-
-                "No fue posible comprobar la coincidencia de los datos de seguridad."
-
+            mostrarError(
+                "El servicio de validación no está disponible temporalmente."
             );
 
             return;
 
         }
 
+        const registro = await respuesta.json();
 
-        mostrarDocumento(documento);
+        if (
+            registro.error ||
+            registro.folio !== folio ||
+            String(registro.idSeguridad).toUpperCase() !== codigo
+        ) {
 
+            mostrarError(
+                "No fue posible verificar el documento."
+            );
 
-    } catch (error) {
+            return;
 
-        mostrarMensaje(
+        }
 
-            "El servicio de consulta institucional no se encuentra disponible. " +
-            "Intente nuevamente."
+        mostrarRegistro(registro);
 
+    } catch {
+
+        mostrarError(
+            "No fue posible conectar con el servicio de validación institucional."
         );
 
     } finally {
 
         boton.disabled = false;
-
-        boton.textContent =
-            "CONSULTAR DOCUMENTO";
+        boton.textContent = "CONSULTAR DOCUMENTO";
 
     }
 
 }
 
+el("formulario").addEventListener("submit", evento => {
 
-/* =========================================
-   CONSULTA MANUAL
-   ========================================= */
+    evento.preventDefault();
 
-elemento("formulario").addEventListener(
-
-    "submit",
-
-    function(evento) {
-
-        evento.preventDefault();
-
-        consultarDocumento();
-
-    }
-
-);
-
-
-/* =========================================
-   CONSULTA AUTOMÁTICA MEDIANTE QR
-   ========================================= */
-
-const parametros =
-    new URLSearchParams(
-        window.location.search
+    consultarDocumento(
+        el("folio").value,
+        el("codigo").value
     );
 
-const folioQR =
-    parametros.get("folio");
+});
 
-const codigoQR =
-    parametros.get("codigo");
+el("nuevaConsulta").addEventListener("click", () => {
 
+    ocultar("resultado");
+    ocultar("datosSeguridad");
+    ocultar("nuevaConsulta");
+    ocultar("error");
 
-if (folioQR) {
+    mostrar("consulta");
+    mostrar("textoSeguridad");
 
-    elemento("folioConsulta").value =
-        folioQR;
+    el("formulario").reset();
 
-}
+    history.replaceState(null, "", location.pathname);
 
+});
 
-if (codigoQR) {
+const parametros = new URLSearchParams(
+    location.hash
+        ? location.hash.substring(1)
+        : location.search
+);
 
-    elemento("codigoConsulta").value =
-        codigoQR;
-
-}
-
+const folioQR = parametros.get("folio");
+const codigoQR = parametros.get("codigo");
 
 if (folioQR && codigoQR) {
 
-    history.replaceState(
+    el("folio").value = folioQR;
+    el("codigo").value = codigoQR;
 
-        null,
+    history.replaceState(null, "", location.pathname);
 
-        "",
-
-        window.location.pathname
-
-    );
-
-    consultarDocumento();
+    consultarDocumento(folioQR, codigoQR);
 
 }
-
-
-/* =========================================
-   NUEVA CONSULTA
-   ========================================= */
-
-elemento("btnNuevaConsulta").addEventListener(
-
-    "click",
-
-    function() {
-
-        limpiarResultado();
-
-        elemento("formulario").reset();
-
-        elemento("mensajeConsulta").hidden =
-            true;
-
-        const campos = [
-
-            "nombreTitular",
-            "folioDocumento",
-            "tipoDocumento",
-            "fechaEmision",
-            "clasificacion",
-            "leyendaValidacion",
-            "idSeguridad",
-            "cadenaSeguridad",
-            "programaNombre",
-            "estatusDocumento"
-
-        ];
-
-        campos.forEach(function(id) {
-
-            elemento(id).textContent = "";
-
-        });
-
-        elemento("folioConsulta").focus();
-
-    }
-
-);
-
-
-/* =========================================
-   IMPRESIÓN DE CONSULTA
-   ========================================= */
-
-elemento("btnImprimir").addEventListener(
-
-    "click",
-
-    function() {
-
-        window.print();
-
-    }
-
-);
 
 </script>
 
 </body>
-
 </html>

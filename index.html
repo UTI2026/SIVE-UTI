@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
@@ -124,6 +125,11 @@ input {
     background: #F8FAFC;
     border-radius: 8px;
     font-size: 16px;
+    color: var(--azul);
+}
+
+input:focus {
+    outline: 2px solid var(--turquesa);
 }
 
 button {
@@ -221,6 +227,7 @@ button:disabled {
 .nombre {
     font-size: 25px;
     font-weight: bold;
+    overflow-wrap: anywhere;
 }
 
 .folio {
@@ -273,6 +280,10 @@ button:disabled {
     line-height: 1.7;
 }
 
+/* ======================================
+   SEGURIDAD Y TRAZABILIDAD DOCUMENTAL
+   ====================================== */
+
 .seguridad {
     display: flex;
     align-items: center;
@@ -299,18 +310,62 @@ button:disabled {
 
 .seguridad-datos h3 {
     font-size: 15px;
+    letter-spacing: .5px;
+    margin-bottom: 15px;
+}
+
+.bloque-seguridad {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-left: 4px solid var(--azul);
+    border-radius: 8px;
+    padding: 14px;
+    margin: 12px 0;
+    text-align: left;
+}
+
+.encabezado-seguridad {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--azul);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    margin-bottom: 10px;
+}
+
+.escudo-seguridad {
+    width: 35px;
+    height: 40px;
+    flex-shrink: 0;
 }
 
 .codigo {
-    background: white;
-    border: 1px solid #CBD5E1;
-    border-radius: 5px;
-    padding: 10px;
+    background: #F1F5F9;
+    border: 1px solid #D4DEE8;
+    border-radius: 6px;
+    padding: 12px;
     font-family: Consolas, monospace;
     font-size: 12px;
+    color: var(--azul);
     overflow-wrap: anywhere;
-    margin: 7px 0 15px;
+    text-align: center;
+    user-select: all;
 }
+
+.leyenda-seguridad {
+    font-size: 10px;
+    color: #64748B;
+    text-align: center;
+    letter-spacing: 1px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+/* ======================================
+   PIE INSTITUCIONAL
+   ====================================== */
 
 .pie-datos {
     display: grid;
@@ -354,6 +409,10 @@ button:disabled {
     margin: 18px 0;
 }
 
+/* ======================================
+   DISEÑO PARA TELÉFONOS CELULARES
+   ====================================== */
+
 @media(max-width: 600px) {
 
     .contenedor {
@@ -390,6 +449,11 @@ button:disabled {
 
     .seguridad {
         flex-direction: column;
+        padding: 14px;
+    }
+
+    .seguridad-datos {
+        width: 100%;
     }
 
     .nombre {
@@ -400,14 +464,33 @@ button:disabled {
         font-size: 19px;
     }
 
+    .bloque-seguridad {
+        padding: 10px;
+    }
+
+    .codigo {
+        font-size: 11px;
+    }
+
+    .encabezado-seguridad {
+        font-size: 11px;
+    }
+
+    .pie-datos {
+        grid-template-columns: 1fr;
+    }
+
 }
 
 </style>
+
 </head>
 
 <body>
 
 <div class="contenedor">
+
+<!-- ENCABEZADO INSTITUCIONAL -->
 
 <header class="encabezado">
 
@@ -441,226 +524,367 @@ button:disabled {
 
 <section class="panel">
 
-    <div id="consulta">
+<!-- FORMULARIO DE CONSULTA -->
 
-        <h2>VALIDACIÓN DE DOCUMENTOS</h2>
+<div id="consulta">
 
-        <div class="linea"></div>
+    <h2>VALIDACIÓN DE DOCUMENTOS</h2>
 
-        <p class="descripcion">
-            Sistema institucional para la consulta y el cotejo
-            de documentos académicos emitidos por la
-            Universidad Tecnológica Internacional.
-        </p>
+    <div class="linea"></div>
 
-        <form id="formulario">
+    <p class="descripcion">
+        Sistema institucional para la consulta y el cotejo
+        de documentos académicos emitidos por la
+        Universidad Tecnológica Internacional.
+    </p>
 
-            <label for="folio">
-                FOLIO INSTITUCIONAL
-            </label>
+    <form id="formulario">
 
-            <input
-                id="folio"
-                placeholder="Ejemplo: GT-0101"
-                required
-                maxlength="15"
-                autocomplete="off"
-            >
+        <label for="folio">
+            FOLIO INSTITUCIONAL
+        </label>
 
-            <label for="codigo">
-                IDENTIFICADOR ÚNICO DE SEGURIDAD
-            </label>
-
-            <input
-                id="codigo"
-                placeholder="Ingrese el identificador del documento"
-                required
-                maxlength="36"
-                autocomplete="off"
-            >
-
-            <button id="btnConsultar" type="submit">
-                CONSULTAR DOCUMENTO
-            </button>
-
-        </form>
-
-        <div id="error" class="error oculto" role="alert"></div>
-
-    </div>
-
-    <div id="resultado" class="oculto">
-
-        <div id="estado" class="estado"></div>
-
-        <div id="programa" class="programa">
-
-            <small>DIPLOMADO EN</small>
-
-            <strong id="nombrePrograma"></strong>
-
-        </div>
-
-        <div class="datos-principales">
-
-            <div class="tarjeta">
-
-                <span class="etiqueta">
-                    DATOS DEL TITULAR
-                </span>
-
-                <div id="nombreAlumno" class="nombre"></div>
-
-            </div>
-
-            <div class="tarjeta">
-
-                <span class="etiqueta">
-                    FOLIO INSTITUCIONAL
-                </span>
-
-                <div id="folioResultado" class="folio"></div>
-
-            </div>
-
-        </div>
-
-        <div class="titulo-seccion">
-            INFORMACIÓN ACADÉMICA
-        </div>
-
-        <div class="informacion">
-
-            <div class="dato">
-
-                <small>TIPO DE DOCUMENTO</small>
-
-                <strong id="tipoDocumento"></strong>
-
-            </div>
-
-            <div class="dato">
-
-                <small>FECHA DE EMISIÓN</small>
-
-                <strong id="fechaEmision"></strong>
-
-            </div>
-
-            <div class="dato">
-
-                <small>CLASIFICACIÓN</small>
-
-                <strong id="clasificacion"></strong>
-
-            </div>
-
-        </div>
-
-        <div class="leyenda">
-
-            <strong>VALIDACIÓN INSTITUCIONAL</strong>
-
-            <div id="leyendaResultado"></div>
-
-        </div>
-
-    </div>
-
-    <div class="seguridad">
-
-        <img
-            class="sello"
-            src="Emblema%20de%20Validaci%C3%B3n%20Institucional.png"
-            alt="Emblema de validación institucional"
+        <input
+            id="folio"
+            placeholder="Ejemplo: GT-0101"
+            required
+            maxlength="15"
+            autocomplete="off"
         >
 
-        <div class="seguridad-datos">
+        <label for="codigo">
+            IDENTIFICADOR ÚNICO DE SEGURIDAD
+        </label>
 
-            <h3>
-                SEGURIDAD Y TRAZABILIDAD DOCUMENTAL
-            </h3>
+        <input
+            id="codigo"
+            placeholder="Ingrese el identificador del documento"
+            required
+            maxlength="36"
+            autocomplete="off"
+        >
 
-            <p id="textoSeguridad">
-                Sistema de identificación y cotejo
-                de registros académicos institucionales.
-            </p>
+        <button id="btnConsultar" type="submit">
+            CONSULTAR DOCUMENTO
+        </button>
 
-            <div id="datosSeguridad" class="oculto">
+    </form>
 
-                <span class="etiqueta">
-                    IDENTIFICADOR ÚNICO DE REGISTRO
-                </span>
+    <div id="error" class="error oculto" role="alert"></div>
+
+</div>
+
+<!-- RESULTADO DE VALIDACIÓN -->
+
+<div id="resultado" class="oculto">
+
+    <div id="estado" class="estado" role="status"></div>
+
+    <div id="programa" class="programa">
+
+        <small>DIPLOMADO EN</small>
+
+        <strong id="nombrePrograma"></strong>
+
+    </div>
+
+    <div class="datos-principales">
+
+        <div class="tarjeta">
+
+            <span class="etiqueta">
+                DATOS DEL TITULAR
+            </span>
+
+            <div id="nombreAlumno" class="nombre"></div>
+
+        </div>
+
+        <div class="tarjeta">
+
+            <span class="etiqueta">
+                FOLIO INSTITUCIONAL
+            </span>
+
+            <div id="folioResultado" class="folio"></div>
+
+        </div>
+
+    </div>
+
+    <div class="titulo-seccion">
+        INFORMACIÓN ACADÉMICA
+    </div>
+
+    <div class="informacion">
+
+        <div class="dato">
+
+            <small>TIPO DE DOCUMENTO</small>
+
+            <strong id="tipoDocumento"></strong>
+
+        </div>
+
+        <div class="dato">
+
+            <small>FECHA DE EMISIÓN</small>
+
+            <strong id="fechaEmision"></strong>
+
+        </div>
+
+        <div class="dato">
+
+            <small>CLASIFICACIÓN</small>
+
+            <strong id="clasificacion"></strong>
+
+        </div>
+
+    </div>
+
+    <div class="leyenda">
+
+        <strong>VALIDACIÓN INSTITUCIONAL</strong>
+
+        <div id="leyendaResultado"></div>
+
+    </div>
+
+</div>
+
+<!-- SEGURIDAD DOCUMENTAL -->
+
+<div class="seguridad">
+
+    <img
+        class="sello"
+        src="Emblema%20de%20Validaci%C3%B3n%20Institucional.png"
+        alt="Emblema de validación institucional"
+    >
+
+    <div class="seguridad-datos">
+
+        <h3>
+            SEGURIDAD Y TRAZABILIDAD DOCUMENTAL
+        </h3>
+
+        <p id="textoSeguridad">
+            Sistema de identificación y cotejo
+            de registros académicos institucionales.
+        </p>
+
+        <div id="datosSeguridad" class="oculto">
+
+            <!-- ESCUDO CON CANDADO -->
+
+            <div class="bloque-seguridad">
+
+                <div class="encabezado-seguridad">
+
+                    <svg
+                        class="escudo-seguridad"
+                        viewBox="0 0 64 72"
+                        aria-hidden="true"
+                    >
+
+                        <path
+                            d="M32 3 L59 14 V34
+                               C59 50 48 62 32 69
+                               C16 62 5 50 5 34 V14 Z"
+                            fill="#003B50"
+                            stroke="#AAB7C4"
+                            stroke-width="3"
+                        />
+
+                        <path
+                            d="M23 30 V24
+                               A9 9 0 0 1 41 24 V30"
+                            fill="none"
+                            stroke="#FFFFFF"
+                            stroke-width="4"
+                        />
+
+                        <rect
+                            x="19"
+                            y="30"
+                            width="26"
+                            height="21"
+                            rx="4"
+                            fill="#FFFFFF"
+                        />
+
+                        <circle
+                            cx="32"
+                            cy="38"
+                            r="3"
+                            fill="#003B50"
+                        />
+
+                        <rect
+                            x="30"
+                            y="38"
+                            width="4"
+                            height="7"
+                            rx="1"
+                            fill="#003B50"
+                        />
+
+                    </svg>
+
+                    <span>
+                        IDENTIFICADOR ÚNICO DE SEGURIDAD
+                    </span>
+
+                </div>
 
                 <div id="idSeguridad" class="codigo"></div>
 
-                <span class="etiqueta">
-                    CADENA DE SEGURIDAD INSTITUCIONAL
-                </span>
+            </div>
+
+            <!-- ESCUDO CON ESLABONES -->
+
+            <div class="bloque-seguridad">
+
+                <div class="encabezado-seguridad">
+
+                    <svg
+                        class="escudo-seguridad"
+                        viewBox="0 0 64 72"
+                        aria-hidden="true"
+                    >
+
+                        <path
+                            d="M32 3 L59 14 V34
+                               C59 50 48 62 32 69
+                               C16 62 5 50 5 34 V14 Z"
+                            fill="#003B50"
+                            stroke="#AAB7C4"
+                            stroke-width="3"
+                        />
+
+                        <g
+                            fill="none"
+                            stroke="#FFFFFF"
+                            stroke-width="4"
+                            stroke-linecap="round"
+                            transform="rotate(-45 32 36)"
+                        >
+
+                            <rect
+                                x="13"
+                                y="29"
+                                width="24"
+                                height="14"
+                                rx="7"
+                            />
+
+                            <rect
+                                x="27"
+                                y="29"
+                                width="24"
+                                height="14"
+                                rx="7"
+                            />
+
+                        </g>
+
+                    </svg>
+
+                    <span>
+                        CADENA DE SEGURIDAD INSTITUCIONAL
+                    </span>
+
+                </div>
 
                 <div id="cadenaSeguridad" class="codigo"></div>
 
             </div>
 
-        </div>
-
-    </div>
-
-    <div class="pie-datos">
-
-        <div class="dato">
-
-            <small>FECHA DE CONSULTA</small>
-
-            <strong id="fechaConsulta"></strong>
-
-        </div>
-
-        <div class="dato">
-
-            <small>UNIDAD RESPONSABLE</small>
-
-            <strong>Servicios Académicos</strong>
+            <div class="leyenda-seguridad">
+                SIVE-UTI · IDENTIFICACIÓN Y TRAZABILIDAD DOCUMENTAL
+            </div>
 
         </div>
 
     </div>
 
-    <div class="autoridad">
+</div>
 
-        <span class="etiqueta">AUTORIDAD EMISORA</span>
+<!-- DATOS DE CONSULTA -->
 
-        UNIVERSIDAD TECNOLÓGICA INTERNACIONAL
+<div class="pie-datos">
 
-    </div>
+    <div class="dato">
 
-    <div class="linea"></div>
+        <small>FECHA DE CONSULTA</small>
 
-    <div class="aviso">
-
-        Los identificadores de seguridad son mecanismos
-        de cotejo institucional y no constituyen una
-        firma electrónica criptográfica.
+        <strong id="fechaConsulta"></strong>
 
     </div>
 
-    <button id="nuevaConsulta" class="oculto" type="button">
-        REALIZAR NUEVA CONSULTA
-    </button>
+    <div class="dato">
+
+        <small>UNIDAD RESPONSABLE</small>
+
+        <strong>Servicios Académicos</strong>
+
+    </div>
+
+</div>
+
+<div class="autoridad">
+
+    <span class="etiqueta">
+        AUTORIDAD EMISORA
+    </span>
+
+    UNIVERSIDAD TECNOLÓGICA INTERNACIONAL
+
+</div>
+
+<div class="linea"></div>
+
+<div class="aviso">
+
+    Los identificadores de seguridad son mecanismos
+    de cotejo institucional y no constituyen una
+    firma electrónica criptográfica.
+
+</div>
+
+<button
+    id="nuevaConsulta"
+    class="oculto"
+    type="button"
+>
+    REALIZAR NUEVA CONSULTA
+</button>
 
 </section>
 
 <footer class="footer">
+
     SIVE-UTI · SERVICIOS ACADÉMICOS ·
     <span id="anio"></span>
+
 </footer>
 
 </div>
 
 <script>
 
+/* ======================================
+   CONEXIÓN CON CLOUDFLARE
+   ====================================== */
+
 const API_URL =
     "https://sive-uti-api.jbautista-cordading.workers.dev/";
+
+/* ======================================
+   CATÁLOGO DE DIPLOMADOS
+   ====================================== */
 
 const PROGRAMAS = {
 
@@ -686,11 +910,17 @@ const PROGRAMAS = {
 
 };
 
+/* ======================================
+   FUNCIONES GENERALES
+   ====================================== */
+
 const el = id => document.getElementById(id);
 
-const mostrar = id => el(id).classList.remove("oculto");
+const mostrar = id =>
+    el(id).classList.remove("oculto");
 
-const ocultar = id => el(id).classList.add("oculto");
+const ocultar = id =>
+    el(id).classList.add("oculto");
 
 const escribir = (id, valor) => {
     el(id).textContent = valor ?? "";
@@ -706,7 +936,9 @@ el("anio").textContent =
 
 function formatoFecha(fecha) {
 
-    if (!fecha) return "NO ESPECIFICADA";
+    if (!fecha) {
+        return "NO ESPECIFICADA";
+    }
 
     const valor = String(fecha).slice(0, 10);
 
@@ -725,21 +957,32 @@ function formatoFecha(fecha) {
 function mostrarError(mensaje) {
 
     escribir("error", mensaje);
+
     mostrar("error");
 
 }
 
+/* ======================================
+   MOSTRAR REGISTRO INSTITUCIONAL
+   ====================================== */
+
 function mostrarRegistro(registro) {
 
     const estatus =
-        String(registro.estatus || "").trim().toUpperCase();
+        String(registro.estatus || "")
+        .trim()
+        .toUpperCase();
 
     const prefijo =
-        String(registro.folio).substring(0, 2).toUpperCase();
+        String(registro.folio)
+        .substring(0, 2)
+        .toUpperCase();
 
     const programa = PROGRAMAS[prefijo] || {
+
         nombre: "PROGRAMA NO IDENTIFICADO",
         color: "#003B50"
+
     };
 
     const estado = el("estado");
@@ -750,7 +993,8 @@ function mostrarRegistro(registro) {
 
         estado.classList.add("validado");
 
-        estado.textContent = "✓ DOCUMENTO VALIDADO";
+        estado.textContent =
+            "✓ DOCUMENTO VALIDADO";
 
     } else if (
         estatus === "REVOCADO" ||
@@ -759,7 +1003,8 @@ function mostrarRegistro(registro) {
 
         estado.classList.add("revocado");
 
-        estado.textContent = "✕ DOCUMENTO " + estatus;
+        estado.textContent =
+            "✕ DOCUMENTO " + estatus;
 
     } else {
 
@@ -770,52 +1015,84 @@ function mostrarRegistro(registro) {
 
     }
 
-    el("programa").style.background = programa.color;
+    el("programa").style.background =
+        programa.color;
 
     escribir("nombrePrograma", programa.nombre);
+
     escribir("nombreAlumno", registro.nombre);
+
     escribir("folioResultado", registro.folio);
+
     escribir("tipoDocumento", registro.tipoDocumento);
-    escribir("fechaEmision", formatoFecha(registro.fechaEmision));
+
+    escribir(
+        "fechaEmision",
+        formatoFecha(registro.fechaEmision)
+    );
+
     escribir("clasificacion", registro.clasificacion);
+
     escribir("leyendaResultado", registro.leyenda);
+
     escribir("idSeguridad", registro.idSeguridad);
+
     escribir("cadenaSeguridad", registro.cadenaSeguridad);
 
     ocultar("consulta");
+
     ocultar("textoSeguridad");
 
     mostrar("resultado");
+
     mostrar("datosSeguridad");
+
     mostrar("nuevaConsulta");
 
 }
 
+/* ======================================
+   CONSULTAR DOCUMENTO
+   ====================================== */
+
 async function consultarDocumento(folio, codigo) {
 
     folio = folio.trim().toUpperCase();
+
     codigo = codigo.trim().toUpperCase();
 
     ocultar("error");
 
     if (!/^[A-Z]{2}-[0-9]{4,8}$/.test(folio)) {
 
-        mostrarError("Ingrese un folio institucional válido.");
+        mostrarError(
+            "Ingrese un folio institucional válido."
+        );
+
         return;
 
     }
 
-    if (!/^[A-F0-9]{8}-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{12}$/.test(codigo)) {
+    if (
+        !/^[A-F0-9]{8}-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{12}$/.test(codigo)
+    ) {
 
-        mostrarError("Ingrese un identificador de seguridad válido.");
+        mostrarError(
+            "Ingrese un identificador de seguridad válido."
+        );
+
         return;
 
     }
 
     const boton = el("btnConsultar");
 
+    if (boton.disabled) return;
+
     boton.disabled = true;
-    boton.textContent = "CONSULTANDO REGISTRO INSTITUCIONAL...";
+
+    boton.textContent =
+        "CONSULTANDO REGISTRO INSTITUCIONAL...";
 
     try {
 
@@ -824,12 +1101,16 @@ async function consultarDocumento(folio, codigo) {
             method: "POST",
 
             headers: {
+
                 "Content-Type": "application/json"
+
             },
 
             body: JSON.stringify({
+
                 folio,
                 codigo
+
             }),
 
             cache: "no-store",
@@ -861,9 +1142,13 @@ async function consultarDocumento(folio, codigo) {
         const registro = await respuesta.json();
 
         if (
+
             registro.error ||
+
             registro.folio !== folio ||
+
             String(registro.idSeguridad).toUpperCase() !== codigo
+
         ) {
 
             mostrarError(
@@ -885,50 +1170,85 @@ async function consultarDocumento(folio, codigo) {
     } finally {
 
         boton.disabled = false;
+
         boton.textContent = "CONSULTAR DOCUMENTO";
 
     }
 
 }
 
+/* ======================================
+   CONSULTA MANUAL
+   ====================================== */
+
 el("formulario").addEventListener("submit", evento => {
 
     evento.preventDefault();
 
     consultarDocumento(
+
         el("folio").value,
+
         el("codigo").value
+
     );
 
 });
 
+/* ======================================
+   NUEVA CONSULTA
+   ====================================== */
+
 el("nuevaConsulta").addEventListener("click", () => {
 
     ocultar("resultado");
+
     ocultar("datosSeguridad");
+
     ocultar("nuevaConsulta");
+
     ocultar("error");
 
     mostrar("consulta");
+
     mostrar("textoSeguridad");
 
     el("formulario").reset();
 
+    escribir("nombreAlumno", "");
+    escribir("folioResultado", "");
+    escribir("idSeguridad", "");
+    escribir("cadenaSeguridad", "");
+    escribir("leyendaResultado", "");
+
     history.replaceState(null, "", location.pathname);
+
+    el("folio").focus();
 
 });
 
+/* ======================================
+   VALIDACIÓN AUTOMÁTICA MEDIANTE QR
+   ====================================== */
+
 const parametros = new URLSearchParams(
+
     location.hash
+
         ? location.hash.substring(1)
+
         : location.search
+
 );
 
 const folioQR = parametros.get("folio");
+
 const codigoQR = parametros.get("codigo");
 
 if (folioQR && codigoQR) {
+
     el("folio").value = folioQR;
+
     el("codigo").value = codigoQR;
 
     history.replaceState(null, "", location.pathname);
@@ -940,4 +1260,5 @@ if (folioQR && codigoQR) {
 </script>
 
 </body>
+
 </html>

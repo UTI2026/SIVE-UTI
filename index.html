@@ -16,6 +16,7 @@
     --turquesa: #087F8C;
     --dorado: #C5A059;
     --gris: #F1F5F9;
+    --marino: #102747;
 }
 
 * {
@@ -34,6 +35,8 @@ body {
     margin: 25px auto;
     padding: 15px;
 }
+
+/* ENCABEZADO INSTITUCIONAL */
 
 .encabezado {
     background: var(--azul);
@@ -81,6 +84,8 @@ body {
     letter-spacing: 1px;
 }
 
+/* PANEL PRINCIPAL */
+
 .panel {
     background: white;
     border-radius: 14px;
@@ -109,6 +114,8 @@ h2 {
     line-height: 1.6;
     margin-bottom: 25px;
 }
+
+/* FORMULARIO */
 
 label {
     display: block;
@@ -158,6 +165,8 @@ button:disabled {
     display: none !important;
 }
 
+/* ESTADO DEL DOCUMENTO */
+
 .estado {
     padding: 16px;
     border-radius: 9px;
@@ -181,6 +190,8 @@ button:disabled {
     color: #92400E;
 }
 
+/* DIPLOMADO */
+
 .programa {
     padding: 20px;
     color: white;
@@ -200,6 +211,8 @@ button:disabled {
     font-size: 23px;
     margin-top: 8px;
 }
+
+/* DATOS DEL TITULAR */
 
 .datos-principales {
     display: grid;
@@ -285,87 +298,126 @@ button:disabled {
    ====================================== */
 
 .seguridad {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    padding: 20px;
-    background: var(--gris);
-    border-top: 3px solid var(--dorado);
-    border-radius: 10px;
-    margin-top: 20px;
-}
-
-.sello {
-    width: 125px;
-    background: white;
-    border-radius: 8px;
-    padding: 5px;
-}
-
-.seguridad-datos {
-    flex: 1;
-    text-align: center;
-    min-width: 0;
-}
-
-.seguridad-datos h3 {
-    font-size: 15px;
-    letter-spacing: .5px;
-    margin-bottom: 15px;
-}
-
-.bloque-seguridad {
     background: #FFFFFF;
-    border: 1px solid #CBD5E1;
-    border-left: 4px solid var(--azul);
+    border-top: 3px solid var(--dorado);
+    border-bottom: 1px solid #D4DEE8;
     border-radius: 8px;
-    padding: 14px;
-    margin: 12px 0;
-    text-align: left;
+    padding: 20px 12px;
+    margin-top: 25px;
 }
 
-.encabezado-seguridad {
+.titulo-seguridad {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--azul);
+    margin: 0 0 20px;
+}
+
+.bloque-identificadores {
     display: flex;
     align-items: center;
-    gap: 12px;
-    color: var(--azul);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .6px;
-    margin-bottom: 10px;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    padding: 10px 0;
+}
+
+/* ESCUDO ÚNICO DE SEGURIDAD */
+
+.escudo-contenedor {
+    flex: 0 0 95px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .escudo-seguridad {
-    width: 35px;
-    height: 40px;
-    flex-shrink: 0;
+    display: block;
+    width: 95px;
+    height: 110px;
 }
 
-.codigo {
-    background: #F1F5F9;
-    border: 1px solid #D4DEE8;
-    border-radius: 6px;
-    padding: 12px;
-    font-family: Consolas, monospace;
+/* LÍNEA VERTICAL */
+
+.divisor-seguridad {
+    width: 2px;
+    align-self: stretch;
+    background: #71839A;
+    flex-shrink: 0;
+    margin: 8px 0;
+}
+
+/* IDENTIFICADORES A LA DERECHA */
+
+.identificadores {
+    flex: 1;
+    min-width: 0;
+}
+
+.fila-seguridad {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 12px 0;
+    line-height: 1.7;
+}
+
+.etiqueta-seguridad {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--marino);
+    white-space: nowrap;
+}
+
+.valor-seguridad {
+    display: inline;
+    background: #E2E8F0;
+    color: #172033;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-family: "Consolas", "Courier New", monospace;
     font-size: 12px;
-    color: var(--azul);
+    font-weight: 600;
     overflow-wrap: anywhere;
-    text-align: center;
+    word-break: break-word;
     user-select: all;
+    max-width: 100%;
+}
+
+/* EMBLEMA INSTITUCIONAL */
+
+.emblema-contenedor {
+    text-align: center;
+    margin-top: 22px;
+}
+
+.sello {
+    width: 135px;
+    max-width: 100%;
+    background: white;
+    padding: 5px;
 }
 
 .leyenda-seguridad {
-    font-size: 10px;
-    color: #64748B;
     text-align: center;
+    color: #64748B;
+    font-size: 10px;
     letter-spacing: 1px;
+    margin-top: 8px;
     line-height: 1.6;
-    margin-top: 15px;
 }
 
-/* ======================================
-   PIE INSTITUCIONAL
-   ====================================== */
+#textoSeguridad {
+    text-align: center;
+    color: #64748B;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* PIE INSTITUCIONAL */
 
 .pie-datos {
     display: grid;
@@ -413,7 +465,7 @@ button:disabled {
    DISEÑO PARA TELÉFONOS CELULARES
    ====================================== */
 
-@media(max-width: 600px) {
+@media (max-width: 600px) {
 
     .contenedor {
         margin: 5px auto;
@@ -443,17 +495,9 @@ button:disabled {
     }
 
     .datos-principales,
-    .informacion {
+    .informacion,
+    .pie-datos {
         grid-template-columns: 1fr;
-    }
-
-    .seguridad {
-        flex-direction: column;
-        padding: 14px;
-    }
-
-    .seguridad-datos {
-        width: 100%;
     }
 
     .nombre {
@@ -464,20 +508,42 @@ button:disabled {
         font-size: 19px;
     }
 
-    .bloque-seguridad {
-        padding: 10px;
+    .seguridad {
+        padding: 15px 5px;
     }
 
-    .codigo {
+    .bloque-identificadores {
+        gap: 10px;
+        align-items: center;
+    }
+
+    .escudo-contenedor {
+        flex: 0 0 60px;
+    }
+
+    .escudo-seguridad {
+        width: 60px;
+        height: 72px;
+    }
+
+    .etiqueta-seguridad {
         font-size: 11px;
+        white-space: normal;
     }
 
-    .encabezado-seguridad {
-        font-size: 11px;
+    .valor-seguridad {
+        display: block;
+        font-size: 10px;
+        line-height: 1.5;
     }
 
-    .pie-datos {
-        grid-template-columns: 1fr;
+    .fila-seguridad {
+        display: block;
+        margin: 10px 0;
+    }
+
+    .titulo-seguridad {
+        font-size: 12px;
     }
 
 }
@@ -656,161 +722,221 @@ button:disabled {
 
 <!-- SEGURIDAD DOCUMENTAL -->
 
-<div class="seguridad">
+<section class="seguridad">
 
-    <img
-        class="sello"
-        src="Emblema%20de%20Validaci%C3%B3n%20Institucional.png"
-        alt="Emblema de validación institucional"
-    >
+    <h3 class="titulo-seguridad">
+        SEGURIDAD Y TRAZABILIDAD DOCUMENTAL
+    </h3>
 
-    <div class="seguridad-datos">
+    <p id="textoSeguridad">
+        Sistema de identificación y cotejo
+        de registros académicos institucionales.
+    </p>
 
-        <h3>
-            SEGURIDAD Y TRAZABILIDAD DOCUMENTAL
-        </h3>
+    <div id="datosSeguridad" class="oculto">
 
-        <p id="textoSeguridad">
-            Sistema de identificación y cotejo
-            de registros académicos institucionales.
-        </p>
+        <div class="bloque-identificadores">
 
-        <div id="datosSeguridad" class="oculto">
+            <!-- ESCUDO AZUL CON BORDE PLATEADO -->
 
-            <!-- ESCUDO CON CANDADO -->
+            <div class="escudo-contenedor">
 
-            <div class="bloque-seguridad">
+                <svg
+                    class="escudo-seguridad"
+                    viewBox="0 0 110 125"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                >
 
-                <div class="encabezado-seguridad">
+                    <defs>
 
-                    <svg
-                        class="escudo-seguridad"
-                        viewBox="0 0 64 72"
-                        aria-hidden="true"
-                    >
-
-                        <path
-                            d="M32 3 L59 14 V34
-                               C59 50 48 62 32 69
-                               C16 62 5 50 5 34 V14 Z"
-                            fill="#003B50"
-                            stroke="#AAB7C4"
-                            stroke-width="3"
-                        />
-
-                        <path
-                            d="M23 30 V24
-                               A9 9 0 0 1 41 24 V30"
-                            fill="none"
-                            stroke="#FFFFFF"
-                            stroke-width="4"
-                        />
-
-                        <rect
-                            x="19"
-                            y="30"
-                            width="26"
-                            height="21"
-                            rx="4"
-                            fill="#FFFFFF"
-                        />
-
-                        <circle
-                            cx="32"
-                            cy="38"
-                            r="3"
-                            fill="#003B50"
-                        />
-
-                        <rect
-                            x="30"
-                            y="38"
-                            width="4"
-                            height="7"
-                            rx="1"
-                            fill="#003B50"
-                        />
-
-                    </svg>
-
-                    <span>
-                        IDENTIFICADOR ÚNICO DE SEGURIDAD
-                    </span>
-
-                </div>
-
-                <div id="idSeguridad" class="codigo"></div>
-
-            </div>
-
-            <!-- ESCUDO CON ESLABONES -->
-
-            <div class="bloque-seguridad">
-
-                <div class="encabezado-seguridad">
-
-                    <svg
-                        class="escudo-seguridad"
-                        viewBox="0 0 64 72"
-                        aria-hidden="true"
-                    >
-
-                        <path
-                            d="M32 3 L59 14 V34
-                               C59 50 48 62 32 69
-                               C16 62 5 50 5 34 V14 Z"
-                            fill="#003B50"
-                            stroke="#AAB7C4"
-                            stroke-width="3"
-                        />
-
-                        <g
-                            fill="none"
-                            stroke="#FFFFFF"
-                            stroke-width="4"
-                            stroke-linecap="round"
-                            transform="rotate(-45 32 36)"
+                        <linearGradient
+                            id="plata"
+                            x1="0"
+                            y1="0"
+                            x2="1"
+                            y2="1"
                         >
 
-                            <rect
-                                x="13"
-                                y="29"
-                                width="24"
-                                height="14"
-                                rx="7"
-                            />
+                            <stop offset="0%" stop-color="#F8FAFC"/>
+                            <stop offset="35%" stop-color="#B7C0CB"/>
+                            <stop offset="60%" stop-color="#FFFFFF"/>
+                            <stop offset="100%" stop-color="#8795A5"/>
 
-                            <rect
-                                x="27"
-                                y="29"
-                                width="24"
-                                height="14"
-                                rx="7"
-                            />
+                        </linearGradient>
 
-                        </g>
+                        <linearGradient
+                            id="azulEscudo"
+                            x1="0"
+                            y1="0"
+                            x2="1"
+                            y2="1"
+                        >
 
-                    </svg>
+                            <stop offset="0%" stop-color="#174B80"/>
+                            <stop offset="55%" stop-color="#10365F"/>
+                            <stop offset="100%" stop-color="#071B36"/>
 
-                    <span>
-                        CADENA DE SEGURIDAD INSTITUCIONAL
-                    </span>
+                        </linearGradient>
 
-                </div>
+                    </defs>
 
-                <div id="cadenaSeguridad" class="codigo"></div>
+                    <!-- BORDE EXTERIOR -->
+
+                    <path
+                        d="M55 4
+                           C42 17 24 20 7 22
+                           V52
+                           C7 83 27 105 55 121
+                           C83 105 103 83 103 52
+                           V22
+                           C86 20 68 17 55 4 Z"
+                        fill="url(#plata)"
+                        stroke="#AAB3BE"
+                        stroke-width="2"
+                    />
+
+                    <!-- BORDE BLANCO INTERIOR -->
+
+                    <path
+                        d="M55 13
+                           C42 24 28 27 15 29
+                           V52
+                           C15 79 32 99 55 112
+                           C78 99 95 79 95 52
+                           V29
+                           C82 27 68 24 55 13 Z"
+                        fill="#FFFFFF"
+                    />
+
+                    <!-- CUERPO AZUL -->
+
+                    <path
+                        d="M55 20
+                           C43 30 31 33 22 35
+                           V52
+                           C22 75 36 92 55 104
+                           C74 92 88 75 88 52
+                           V35
+                           C79 33 67 30 55 20 Z"
+                        fill="url(#azulEscudo)"
+                    />
+
+                    <!-- SOMBRA INTERIOR -->
+
+                    <path
+                        d="M55 20
+                           C43 30 31 33 22 35
+                           V52
+                           C22 75 36 92 55 104 Z"
+                        fill="#FFFFFF"
+                        opacity="0.045"
+                    />
+
+                    <!-- ARCO DEL CANDADO -->
+
+                    <path
+                        d="M40 57 V45
+                           A15 15 0 0 1 70 45
+                           V57"
+                        fill="none"
+                        stroke="#FFFFFF"
+                        stroke-width="7"
+                        stroke-linecap="round"
+                    />
+
+                    <!-- CUERPO DEL CANDADO -->
+
+                    <rect
+                        x="33"
+                        y="54"
+                        width="44"
+                        height="34"
+                        rx="6"
+                        fill="#FFFFFF"
+                    />
+
+                    <!-- CERRADURA -->
+
+                    <circle
+                        cx="55"
+                        cy="66"
+                        r="5"
+                        fill="#10365F"
+                    />
+
+                    <path
+                        d="M52 68
+                           L51 79
+                           H59
+                           L58 68 Z"
+                        fill="#10365F"
+                    />
+
+                </svg>
 
             </div>
 
-            <div class="leyenda-seguridad">
-                SIVE-UTI · IDENTIFICACIÓN Y TRAZABILIDAD DOCUMENTAL
+            <!-- SEPARADOR VERTICAL -->
+
+            <div
+                class="divisor-seguridad"
+                aria-hidden="true"
+            ></div>
+
+            <!-- ID Y CADENA DE SEGURIDAD -->
+
+            <div class="identificadores">
+
+                <div class="fila-seguridad">
+
+                    <span class="etiqueta-seguridad">
+                        ID DE SEGURIDAD:
+                    </span>
+
+                    <span
+                        id="idSeguridad"
+                        class="valor-seguridad"
+                    ></span>
+
+                </div>
+
+                <div class="fila-seguridad">
+
+                    <span class="etiqueta-seguridad">
+                        CADENA DE SEGURIDAD:
+                    </span>
+
+                    <span
+                        id="cadenaSeguridad"
+                        class="valor-seguridad"
+                    ></span>
+
+                </div>
+
             </div>
 
         </div>
 
     </div>
 
-</div>
+    <!-- EMBLEMA SIVE-UTI -->
+
+    <div class="emblema-contenedor">
+
+        <img
+            class="sello"
+            src="Emblema%20de%20Validaci%C3%B3n%20Institucional.png"
+            alt="Emblema de validación institucional SIVE-UTI"
+        >
+
+    </div>
+
+    <div class="leyenda-seguridad">
+        SIVE-UTI · IDENTIFICACIÓN Y TRAZABILIDAD DOCUMENTAL
+    </div>
+
+</section>
 
 <!-- DATOS DE CONSULTA -->
 
@@ -875,16 +1001,12 @@ button:disabled {
 
 <script>
 
-/* ======================================
-   CONEXIÓN CON CLOUDFLARE
-   ====================================== */
+/* CONEXIÓN CON CLOUDFLARE */
 
 const API_URL =
     "https://sive-uti-api.jbautista-cordading.workers.dev/";
 
-/* ======================================
-   CATÁLOGO DE DIPLOMADOS
-   ====================================== */
+/* CATÁLOGO DE DIPLOMADOS */
 
 const PROGRAMAS = {
 
@@ -910,9 +1032,7 @@ const PROGRAMAS = {
 
 };
 
-/* ======================================
-   FUNCIONES GENERALES
-   ====================================== */
+/* FUNCIONES GENERALES */
 
 const el = id => document.getElementById(id);
 
@@ -934,6 +1054,8 @@ el("fechaConsulta").textContent =
 el("anio").textContent =
     new Date().getFullYear();
 
+/* FORMATO DE FECHAS */
+
 function formatoFecha(fecha) {
 
     if (!fecha) {
@@ -954,6 +1076,8 @@ function formatoFecha(fecha) {
 
 }
 
+/* MENSAJES DE ERROR */
+
 function mostrarError(mensaje) {
 
     escribir("error", mensaje);
@@ -962,9 +1086,7 @@ function mostrarError(mensaje) {
 
 }
 
-/* ======================================
-   MOSTRAR REGISTRO INSTITUCIONAL
-   ====================================== */
+/* MOSTRAR REGISTRO INSTITUCIONAL */
 
 function mostrarRegistro(registro) {
 
@@ -1051,9 +1173,7 @@ function mostrarRegistro(registro) {
 
 }
 
-/* ======================================
-   CONSULTAR DOCUMENTO
-   ====================================== */
+/* CONSULTAR DOCUMENTO */
 
 async function consultarDocumento(folio, codigo) {
 
@@ -1171,15 +1291,14 @@ async function consultarDocumento(folio, codigo) {
 
         boton.disabled = false;
 
-        boton.textContent = "CONSULTAR DOCUMENTO";
+        boton.textContent =
+            "CONSULTAR DOCUMENTO";
 
     }
 
 }
 
-/* ======================================
-   CONSULTA MANUAL
-   ====================================== */
+/* CONSULTA MANUAL */
 
 el("formulario").addEventListener("submit", evento => {
 
@@ -1195,9 +1314,7 @@ el("formulario").addEventListener("submit", evento => {
 
 });
 
-/* ======================================
-   NUEVA CONSULTA
-   ====================================== */
+/* NUEVA CONSULTA */
 
 el("nuevaConsulta").addEventListener("click", () => {
 
@@ -1220,6 +1337,11 @@ el("nuevaConsulta").addEventListener("click", () => {
     escribir("idSeguridad", "");
     escribir("cadenaSeguridad", "");
     escribir("leyendaResultado", "");
+    escribir("tipoDocumento", "");
+    escribir("fechaEmision", "");
+    escribir("clasificacion", "");
+    escribir("nombrePrograma", "");
+    escribir("estado", "");
 
     history.replaceState(null, "", location.pathname);
 
@@ -1227,9 +1349,7 @@ el("nuevaConsulta").addEventListener("click", () => {
 
 });
 
-/* ======================================
-   VALIDACIÓN AUTOMÁTICA MEDIANTE QR
-   ====================================== */
+/* VALIDACIÓN AUTOMÁTICA MEDIANTE QR */
 
 const parametros = new URLSearchParams(
 
